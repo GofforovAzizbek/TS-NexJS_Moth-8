@@ -1,0 +1,65 @@
+4 TA RENDERING STRATEGY (CSR / SSR / SSG / ISR) — KONSPEKT
+
+0) “Rendering” nimani anglatadi?
+- HTML qayerda va qachon tayyor bo‘ladi (servermi, brauzermi, build paytimi).
+- Ma’lumot qachon olinadi (request paytida, build paytida, client’ta).
+- Caching (kesh) va yangilanish (revalidate) qanday ishlaydi.
+
+1) CSR (Client-Side Rendering)
+- Qayerda render: brauzer (client).
+- Qachon data: sahifa ochilgandan keyin JS fetch qiladi.
+- Afzallik:
+  - Interaktiv UI tez.
+  - Backendga moslashuvchan (token, auth, real-time).
+- Kamchilik:
+  - SEO va birinchi ko‘rinish (TTFB/First paint) sust bo‘lishi mumkin.
+  - JS o‘chirilgan bo‘lsa ishlamaydi.
+- Next App Router’da odatiy yo‘l:
+  - `use client` komponent + `useEffect` ichida fetch.
+  - Yoki client-side data library (SWR/React Query) ishlatiladi.
+
+2) SSR (Server-Side Rendering)
+- Qayerda render: server.
+- Qachon data: har requestda (yoki request-time) server fetch qiladi.
+- Afzallik:
+  - SEO yaxshi, birinchi HTML tayyor keladi.
+  - Har request yangilangan data.
+- Kamchilik:
+  - Har request server yukini oshiradi.
+- Next’da odatiy yo‘l:
+  - Server Component’da `fetch(..., { cache: 'no-store' })`
+  - Yoki route segment config: `export const dynamic = 'force-dynamic'`
+
+3) SSG (Static Site Generation)
+- Qayerda render: build paytida (deploy/build).
+- Qachon data: build vaqtida (bir marta).
+- Afzallik:
+  - Juda tez: CDN/static fayl kabi.
+  - Serverga minimal yuk.
+- Kamchilik:
+  - Data o‘zgarsa qayta build kerak (agar ISR bo‘lmasa).
+- Next’da odatiy yo‘l:
+  - `fetch(..., { cache: 'force-cache' })`
+  - Yoki route segment config: `export const dynamic = 'error'`
+
+4) ISR (Incremental Static Regeneration)
+- SSG + fon revalidate.
+- Birinchi render: static.
+- Keyin: belgilangan vaqt (sekund) o‘tgach, keyingi requestlarda fon’da yangilanadi.
+- Afzallik:
+  - Static tezlik + data yangilanib turadi.
+- Kamchilik:
+  - “Yangilanish kechikishi” bo‘lishi mumkin (stale-while-revalidate).
+- Next’da 2 xil model uchrashi mumkin:
+  A) “Fetch revalidate” modeli (oddiy):
+     - `fetch(url, { next: { revalidate: 60 } })`
+     - yoki route segment config: `export const revalidate = 60`
+  B) “Cache Components” modeli (Next 16):
+     - `use cache` + `cacheLife('minutes')` kabi.
+
+Tez eslab qolish:
+- CSR: data BRAUZER’da.
+- SSR: data REQUEST paytida SERVER’da.
+- SSG: data BUILD paytida.
+- ISR: SSG + VAQT bo‘yicha yangilanish.
+

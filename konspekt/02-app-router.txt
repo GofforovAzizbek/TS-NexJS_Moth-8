@@ -1,0 +1,48 @@
+APP ROUTER (Next.js) — KONSPEKT
+
+1) App Router nima?
+- Next.js’ning `app/` papkasi asosidagi routeri.
+- Har bir folder route segment, `page.tsx` esa sahifa.
+
+2) Asosiy fayl konvensiyalari
+- `app/layout.tsx`
+  - Layout: sahifalarga umumiy “qobiq” (header/footer, font, theme, metadata).
+  - Root layout majburiy (app ichida).
+- `app/page.tsx`
+  - `/` (home) route’ning UI’i.
+- `app/<segment>/page.tsx`
+  - Masalan `app/users/page.tsx` → `/users`
+- `app/<segment>/layout.tsx`
+  - Faqat shu segment ichiga ta’sir qiladigan layout.
+- `app/not-found.tsx`
+  - 404 UI.
+- `app/error.tsx`
+  - Runtime xatolik UI (Error Boundary).
+- `app/loading.tsx`
+  - Suspense/loading UI (streaming paytida).
+- `app/api/<name>/route.ts`
+  - Route Handler (API endpoint) — masalan `/api/hello`.
+
+3) Server vs Client Components
+- App Router’da default: Server Component.
+  - Server’da ishlaydi, ko‘p JS client’ga ketmaydi.
+- Client Component:
+  - Fayl boshida: `"use client"`
+  - Browser API’lari (useState, useEffect, localStorage) ishlatish kerak bo‘lsa.
+
+4) Data Fetching qisqa
+- Server Component’da `await fetch(...)` ishlatish mumkin.
+- Caching/revalidate:
+  - `fetch(..., { cache: 'force-cache' })` → static/cached
+  - `fetch(..., { cache: 'no-store' })` → SSR (har request)
+  - `fetch(..., { next: { revalidate: 60 } })` → ISR/revalidate
+- Next 16 “Cache Components” bo‘lsa:
+  - `use cache` + `cacheLife(...)` bilan data/UI kesh boshqariladi.
+  - `<Suspense>` bilan dynamic qismlarni stream qilish mumkin (PPR).
+
+5) Rendering strategiyalarni App Router’da ko‘rsatish
+- CSR: `use client` + `useEffect` fetch.
+- SSR: `cache: 'no-store'` yoki `dynamic = 'force-dynamic'`.
+- SSG: `cache: 'force-cache'` yoki `dynamic = 'error'`.
+- ISR: `revalidate` (route yoki fetch darajasida).
+

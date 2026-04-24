@@ -1,0 +1,48 @@
+NEXT.JS PROYEKT ICHIDAGI FAYLLAR — KONSPEKT (UMUMIY)
+
+Muhim: proyekt versiyasiga qarab fayl/opsiyalar farq qilishi mumkin.
+
+1) Root papka
+- `package.json`
+  - Skriptlar (`dev`, `build`, `start`, `lint`)
+  - Dependency’lar (next/react va boshqalar).
+- `package-lock.json`
+  - NPM lockfile: dependency versiyalarini “qotirib” beradi.
+- `next.config.ts`
+  - Next konfiguratsiya (flaglar, experimental, images, redirects, va h.k.)
+  - Next 16’da `cacheComponents: true` kabi flaglar bo‘lishi mumkin.
+- `tsconfig.json`
+  - TypeScript konfiguratsiya (paths, strict, moduleResolution).
+- `next-env.d.ts`
+  - Next TypeScript turlari uchun.
+- `eslint.config.mjs`
+  - Lint qoidalar (eslint).
+- `postcss.config.mjs`
+  - CSS build pipeline (Tailwind/PostCSS).
+- `.gitignore`
+  - Git ignore ro‘yxati.
+- `README.md`
+  - Proyekt haqida qisqacha.
+- `AGENTS.md`
+  - Agent/AI ish qoidalari (sizda: Next docs’ni `node_modules/next/dist/docs/`dan o‘qish).
+
+2) `app/` (App Router)
+- `app/layout.tsx`
+  - Root layout: umumiy HTML skelet, global nav, metadata.
+- `app/page.tsx`
+  - Home route (`/`) UI.
+- `app/globals.css`
+  - Global CSS (Tailwind import, base style).
+- `app/favicon.ico`
+  - Favicon.
+
+3) Avto-yaratilgan/katta papkalar
+- `node_modules/`
+  - Kutubxonalar (dependency’lar). Qo‘lda tahrir qilinmaydi.
+- `.next/`
+  - Build output va cache. Qo‘lda tahrir qilinmaydi.
+
+4) Sizdagi HOZIRGI repo (qisqa)
+- `app/` ichida faqat bitta sahifa qolgan bo‘lsa:
+  - barcha demo’lar (CSR/SSR/SSG/ISR) bitta `app/page.tsx` ichida bo‘lishi mumkin.
+

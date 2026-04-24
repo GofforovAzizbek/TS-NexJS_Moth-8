@@ -1,0 +1,52 @@
+PROYEKT YARATISH (App Router) — QISQA KONSPEKT
+
+Maqsad:
+- `/products` → `https://jsonplaceholder.typicode.com/products` → ISR
+- `/users` → `https://jsonplaceholder.typicode.com/users` → CSR
+
+Eslatma:
+- JSONPlaceholder standart API’larida ko‘pincha `GET /products` YO‘Q bo‘ladi.
+  Shunga qaramay, siz so‘ragan endpoint bo‘yicha misol yoziladi.
+  Agar 404 bo‘lsa, “product” o‘rniga `/photos` yoki `/posts` ishlatiladi.
+
+1) Proyekt yaratish
+- `npx create-next-app@latest my-shop`
+- TypeScript: Yes
+- App Router: Yes
+- ESLint: Yes
+- Tailwind: (xohishga ko‘ra)
+
+2) Strukturani tayyorlash
+- `app/layout.tsx` — umumiy layout
+- `app/page.tsx` — home
+- `app/products/page.tsx` — products sahifa
+- `app/users/page.tsx` — users sahifa
+
+3) ISR: `/products` (server render + revalidate)
+Variant A (oddiy, keng tarqalgan):
+- `app/products/page.tsx`:
+  - `export const revalidate = 60;`
+  - `const products = await fetch(url, { next: { revalidate: 60 } }).then(r => r.json())`
+
+Variant B (Cache Components bo‘lsa, Next 16):
+- `cacheComponents: true` (next.config’da)
+- Data function:
+  - `'use cache'`
+  - `cacheLife('minutes')`
+
+4) CSR: `/users` (client fetch)
+- `app/users/UsersClient.tsx`:
+  - `"use client"`
+  - `useEffect` ichida `fetch('https://jsonplaceholder.typicode.com/users')`
+- `app/users/page.tsx`:
+  - `<UsersClient />`
+
+5) Ishga tushirish
+- Dev: `npm run dev`
+- Build: `npm run build`
+- Prod: `npm run start`
+
+6) Tekshiruv
+- `/products` ochilganda data static bo‘lib keladi, ~60s da revalidate bo‘ladi.
+- `/users` ochilganda UI “Loading…”dan keyin client’da to‘ladi.
+
